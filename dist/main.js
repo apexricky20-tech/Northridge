@@ -15,6 +15,8 @@ const v=document.querySelector(".veil");gsap.fromTo(v,{yPercent:-100,y:0},{yPerc
 gsap.from("h1 .sp",{yPercent:110,opacity:0,stagger:.15,duration:1,delay:.4,ease:"power4.out"});
 gsap.utils.toArray("[data-r]").forEach(e=>gsap.from(e,{y:40,opacity:0,duration:.9,ease:"power3.out",scrollTrigger:{trigger:e,start:"top 88%"}}));
 gsap.utils.toArray("[data-p]").forEach(e=>gsap.to(e,{yPercent:+e.dataset.p,ease:"none",scrollTrigger:{trigger:e.parentElement,scrub:true}}));
+const hz=document.querySelector(".hz"),tk=document.querySelector(".track");
+if(hz&&tk){hz.style.overflow="hidden";gsap.to(tk,{x:()=>-Math.max(0,tk.scrollWidth-innerWidth),ease:"none",scrollTrigger:{trigger:hz,pin:true,scrub:1,start:"center center",end:()=>"+="+Math.max(0,tk.scrollWidth-innerWidth),invalidateOnRefresh:true}})}
 document.querySelectorAll(".mag").forEach(b=>{b.onmousemove=e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.25,duration:.3})};b.onmouseleave=()=>gsap.to(b,{x:0,y:0,duration:.5})});
 document.addEventListener("click",e=>{const a=e.target.closest("a[href^='/']");if(!a||a.target||e.metaKey)return;e.preventDefault();
 gsap.fromTo(v,{yPercent:100},{yPercent:0,duration:.5,ease:"power3.in",onComplete:()=>location.href=a.href})})}
