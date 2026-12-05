@@ -27,6 +27,6 @@ export default {
     { n: "Drinks", d: "Available at the on-site bar." }
   ],
   hours: "Opening hours: ask on WhatsApp", // TODO_CONFIRM
-  gallery: ["exterior", "rooms", "bar", "choma-grill", "food", "mountain-view", "garden", "terrace"],
+  gallery: ["exterior", "signage", "room-1", "terrace", "choma-grill", "butchery", "lounge", "grounds", "structure"],
   area: ["Amboseli National Park is reported at roughly 40 km from Kimana (confirm).", "Kimana sits on the Kimana–Loitoktok Road.", "Ask us on WhatsApp for transfers and park-entry tips."]
 };

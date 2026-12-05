@@ -6,6 +6,7 @@ const ph = (k,cls="") => `<figure class="ph ${cls}" data-k="${k}"><img src="/ima
 const btn = (t,m,c="") => `<a class="btn mag ${c}" href="${wa(m)}" target="_blank" rel="noopener">${t}</a>`;
 const trust = `<ul class="trust"><li>★ Rated ${C.rating} on Google</li><li>Direct booking, no commission</li><li>Check-in ${C.checkIn} · Check-out ${C.checkOut}</li><li>Free parking & WiFi</li></ul>`;
 const ld = {"@context":"https://schema.org","@type":"LodgingBusiness",name:C.name,telephone:"+"+C.phone,checkinTime:C.checkIn,checkoutTime:C.checkOut,address:{"@type":"PostalAddress",streetAddress:"Choma Zone, Sabasaba, Kimana–Loitoktok Road",addressLocality:"Kimana",addressRegion:"Kajiado County",addressCountry:"KE"}};
+const crumb=(p,t)=>{const l=(nav.find(n=>n[0]===p)||[0,t])[1];return `<nav class="bc" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">${l}</span></nav><script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:C.SITE_URL+"/"},{"@type":"ListItem",position:2,name:l,item:C.SITE_URL+p}]})}</script>`};
 const page = (p,title,desc,msg,body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${title}</title><meta name="description" content="${desc}"><link rel="canonical" href="${C.SITE_URL}${p}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:image" content="${C.SITE_URL}/images/og.webp">
@@ -15,7 +16,7 @@ const page = (p,title,desc,msg,body) => `<!doctype html><html lang="en"><head><m
 <link rel="stylesheet" href="/style.css"><script type="application/ld+json">${JSON.stringify(ld)}</script></head>
 <body><div class="veil"></div><canvas id="embers" aria-hidden="true"></canvas><div class="grain"></div>
 <header><a class="logo" href="/">Northridge<span>Kimana</span></a><button class="mt" aria-label="Menu" aria-expanded="false">Menu</button><nav>${nav.map(([h,t])=>`<a href="${h}"${h===p?' aria-current="page"':""}>${t}</a>`).join("")}</nav></header>
-<main>${body}</main>
+${p==="/"?"":crumb(p,title)}<main>${body}</main>
 <footer><p>${C.name}<br>${C.address}</p><p><a href="tel:+${C.phone}">${C.phoneShow}</a> · <a href="${maps}">Directions</a></p></footer>
 <div class="sticky">${btn("Book on WhatsApp",msg,"sm")}<a class="btn ghost sm" href="tel:+${C.phone}">Call</a></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script><script src="/main.js" defer></script></body></html>`;

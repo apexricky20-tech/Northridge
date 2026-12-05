@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://northridge-kimana.pages.dev/sitemap.xml
+Sitemap: https://northridge-guesthouse.pages.dev/sitemap.xml

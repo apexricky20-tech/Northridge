@@ -1,5 +1,5 @@
 const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const nv=document.querySelector("nav"),mt=document.querySelector(".mt");
+const nv=document.querySelector("header nav"),mt=document.querySelector(".mt");
 mt.onclick=()=>{const o=nv.classList.toggle("open");mt.setAttribute("aria-expanded",o);mt.textContent=o?"Close":"Menu"};
 document.getElementById("enq")?.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);
 open(`https://wa.me/254720366779?text=${encodeURIComponent(`Hi Northridge, I'm ${f.get("n")}. Dates: ${f.get("d")||"flexible"}. Guests: ${f.get("g")||"?"}. Room: ${f.get("r")}.`)}`,"_blank")});
