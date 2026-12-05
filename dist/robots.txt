@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://northridge-kimana.pages.dev/sitemap.xml
