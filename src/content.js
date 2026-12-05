@@ -1,6 +1,6 @@
 // ALL copy lives here. Items marked TODO_CONFIRM are unverified: confirm with Isaac.
 export default {
-  SITE_URL: "https://northridge-kimana.pages.dev", // TODO: real domain
+  SITE_URL: "https://northridge-guesthouse.pages.dev", // TODO: real domain
   name: "Northridge Guest House Kimana",
   phone: "254720366779", phoneShow: "+254 720 366 779", // TODO_CONFIRM (also listed: 0794 512 743)
   address: "Choma Zone, Sabasaba area, Kimana–Loitoktok Road, Kimana, Kajiado County, Kenya",
